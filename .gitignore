@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Private attendance data
+attendance/*.csv
+database/*.db
+database/*.csv
+
+# Face recognition model
+models/*.pkl
+
+# Student photographs
+dataset/
+
+.env
