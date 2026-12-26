@@ -2,7 +2,7 @@ import sqlite3
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "attendance.db")
+DB_PATH = os.path.join(BASE_DIR,"database","attendance.db")
 
 
 def create_database():
@@ -15,19 +15,14 @@ def create_database():
     )""")
 
 
-    cursor.execute(""" CREATE TABLE IF NOT EXISTS attendance (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        student_id TEXT,
-        date DATE,
-        time TIME,
-       )""")
+    cursor.execute(""" CREATE TABLE IF NOT EXISTS attendance (id INTEGER PRIMARY KEY AUTOINCREMENT,student_id TEXT,
+    date DATE,time TIME)""")
 
     connection.commit()
     connection.close()  
     
     print("Database Created Successfully!")
 
-
-if__name__ =="__main__":
+if __name__== "__main__":
     create_database()
 

@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendIQ | Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">✦</div>
+            <div><strong>Attend<span>IQ</span></strong>
+                <small>SMART CAMPUS</small>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+        <nav class="nav">
+            <a class="nav-link active" href="#overview">▦ Overview</a>
+            <a class="nav-link" href="#attendance">◷ Attendance</a>
+            <a class="nav-link" href="#students">♙ Students</a>
+            <a class="nav-link" href="#insights">⌁ Analytics</a>
+        </nav>
+
+        <p class="nav-heading">MANAGEMENT</p>
+        <nav class="nav">
+            <a class="nav-link" href="#recognition">◎ Face Recognition</a>
+            <a class="nav-link" href="#reports">▤ Reports</a>
+            <a class="nav-link" href="#settings">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h4>Need a hand?</h4>
+                <p>Manage your smart campus from one place.</p>
+                <button id="helpBtn">Help Center ↗</button>
+            </div>
+            <div class="profile">
+                <div class="avatar">AW</div>
+                <div><strong>Admin Workspace</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area" id="overview">
+        <header class="topbar">
+            <div class="top-left">
+                <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+                <span>Workspace / <b>Overview</b></span>
+            </div>
+            <div class="top-actions">
+                <span class="date-chip" id="todayLabel"></span>
+                <button class="icon-btn" id="themeBtn">☾</button>
+                <button class="icon-btn" id="notificationBtn">♧</button>
+                <div class="avatar">AW</div>
+            </div>
+        </header>
+
+        <section class="content">
+            <div class="welcome-row">
+                <div>
+                    <span class="eyebrow">● LIVE CAMPUS OVERVIEW</span>
+                    <h1>Good morning, Admin ✦</h1>
+                    <p>Here's what's happening across your campus today.</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-light" id="refreshBtn">↻ Refresh</button>
+                    <button class="btn btn-primary" id="exportBtn">⇩ Export Report</button>
+                </div>
+            </div>
+
+            <div class="system-banner">
+                <span>●</span>
+                <strong>Recognition system operational</strong>
+                <small>Last synced <b id="syncTime">just now</b></small>
+                <span class="system-ok">✓ All systems normal</span>
+            </div>
+
+            <div class="section-title" id="insights">
+                <div>
+                    <h2>Campus at a glance</h2>
+                    <p>Key attendance metrics for today</p>
+                </div>
+                <button class="btn btn-light" id="periodBtn">Today ⌄</button>
+            </div>
+
+            <div class="metrics-grid">
+                <article class="metric-card">
+                    <div class="metric-icon blue">♙</div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">1,248</h2>
+                    <span class="positive">↗ 8.2% this month</span>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-icon green">✓</div>
+                    <p>Present Today</p>
+                    <h2 id="presentToday">1,096</h2>
+                    <span class="positive">↗ 4.6% yesterday</span>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-icon orange">◷</div>
+                    <p>Absent Today</p>
+                    <h2 id="absentToday">152</h2>
+                    <span class="negative">↘ 2.1% yesterday</span>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-icon purple">◎</div>
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">87.8%</h2>
+                    <div class="progress"><span></span></div>
+                </article>
+            </div>
+
+            <div class="analytics-grid">
+                <section class="panel" id="attendance">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Attendance Overview</h3>
+                            <p>Daily attendance activity and trends</p>
+                        </div>
+                        <span class="chart-legend">● Present &nbsp; ● Absent</span>
+                    </div>
+                    <div class="chart-summary">
+                        <strong>87.8%</strong>
+                        <span class="positive">↗ 3.4%</span>
+                        <small>Average attendance this week</small>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                    <div class="chart-days">
+                        <span>Mon</span><span>Tue</span><span>Wed</span>
+                        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Attendance Split</h3>
+                            <p>Today's student distribution</p>
+                        </div>
+                    </div>
+                    <div class="donut-area">
+                        <div class="donut">
+                            <div class="donut-center">
+                                <strong>87.8%</strong>
+                                <small>Present</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="split-row">
+                        <span>● Present</span><strong id="splitPresent">1,096</strong>
+                    </div>
+                    <div class="split-row">
+                        <span class="absent-label">● Absent</span>
+                        <strong id="splitAbsent">152</strong>
+                    </div>
+                    <div class="insight">✦ Attendance is 3.4% higher than last week.</div>
+                </section>
+            </div>
+
+            <div class="bottom-grid">
+                <section class="panel" id="students">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Attendance</h3>
+                            <p>Latest face recognition entries</p>
+                        </div>
+                        <button class="text-btn" id="viewAllBtn">View All →</button>
+                    </div>
+
+                    <div class="table-tools">
+                        <input id="searchInput" type="search"
+                            placeholder="Search student or ID...">
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="present">Present</option>
+                            <option value="late">Late</option>
+                        </select>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>STUDENT</th>
+                                    <th>STUDENT ID</th>
+                                    <th>TIME</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="recordCount"></span>
+                        <button id="moreRowsBtn">Load More ↓</button>
+                    </div>
+                </section>
+
+                <section class="panel" id="recognition">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>System Activity</h3>
+                            <p>Recognition monitor</p>
+                        </div>
+                        <span class="live-label">● LIVE</span>
+                    </div>
+
+                    <div class="recognition-score">
+                        <div class="score-circle">
+                            <strong>98.6</strong>
+                            <small>Accuracy %</small>
+                        </div>
+                        <div>
+                            <strong>Excellent Performance</strong>
+                            <p>Face recognition is running smoothly.</p>
+                        </div>
+                    </div>
+
+                    <div class="system-stat">
+                        <span>◎ Faces recognized</span>
+                        <strong>1,096</strong>
+                    </div>
+                    <div class="system-stat">
+                        <span>ϟ Average scan time</span>
+                        <strong>0.42s</strong>
+                    </div>
+                    <div class="system-stat">
+                        <span>▣ Camera status</span>
+                        <strong class="positive">Online ●</strong>
+                    </div>
+
+                    <button class="system-button" id="systemDetailsBtn">
+                        View System Details →
+                    </button>
+                </section>
+            </div>
+
+            <footer>
+                © 2026 AttendIQ | Smart Attendance System
+            </footer>
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast">✓ Dashboard refreshed</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+        <button class="modal-close" id="modalClose">×</button>
+        <div class="modal-icon">✦</div>
+        <h3 id="modalTitle">Dashboard Details</h3>
+        <p id="modalText"></p>
+        <button class="btn btn-primary" id="modalOk">Got it</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
